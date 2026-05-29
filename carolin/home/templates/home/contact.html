@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="main-container">
+    <h2 class="page-title text-center mb-5">
+        <i class="fas fa-comments"></i> Contact Us
+    </h2>
+    
+    {% if user.is_authenticated %}
+        <div class="card mb-4 shadow-sm border-0">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0"><i class="fas fa-pen"></i> Share Your Thoughts</h5>
+            </div>
+            <div class="card-body">
+                <form action="{% url 'home:contact' %}" method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <textarea name="body" class="form-control" rows="4" placeholder="What's on your mind? Share your thoughts with the community..." required style="border-radius: 10px; border: 2px solid #e0e0e0;"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-dark">
+                        <i class="fas fa-paper-plane"></i> Post Comment
+                    </button>
+                </form>
+            </div>
+        </div>
+    {% else %}
+        <div class="alert alert-secondary d-flex align-items-center" role="alert">
+            <i class="fas fa-info-circle fa-2x me-3"></i>
+            <div>
+                <h5 class="alert-heading mb-1">Join the Conversation!</h5>
+                <p class="mb-0">
+                    Please <a href="{% url 'account:login' %}" class="alert-link fw-bold">login</a> or 
+                    <a href="{% url 'account:user_register' %}" class="alert-link fw-bold">register</a> to post comments.
+                </p>
+            </div>
+        </div>
+    {% endif %}
+    
+    <div class="comments-section">
+        <h3 class="mb-4" style="color: #333; font-weight: 600;">
+            <i class="fas fa-comments"></i> Community Discussion
+            {% if comments %}
+                <span class="badge bg-dark">{{ comments|length }}</span>
+            {% endif %}
+        </h3>
+        
+        {% if comments %}
+            {% for comment in comments %}
+                <div class="card mb-3 shadow-sm border-0" style="border-left: 4px solid #333 !important;">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="avatar-circle me-3">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0 fw-bold" style="color: #333;">{{ comment.user.username }}</h6>
+                                <small class="text-muted">
+                                    <i class="far fa-clock"></i> {{ comment.created_at|date:"F d, Y - H:i" }}
+                                </small>
+                            </div>
+                        </div>
+                        <p class="card-text" style="font-size: 1.05rem; line-height: 1.6;">{{ comment.body }}</p>
+                        
+                        {% if user.is_authenticated %}
+                            <button class="btn btn-sm btn-outline-dark" onclick="toggleReplyForm({{ comment.id }})" style="border-radius: 20px;">
+                                <i class="fas fa-reply"></i> Reply
+                            </button>
+                            
+                            <div id="reply-form-{{ comment.id }}" style="display: none;" class="mt-3 p-3 bg-light rounded">
+                                <form action="{% url 'home:contact' %}" method="post">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="parent_id" value="{{ comment.id }}">
+                                    <div class="mb-2">
+                                        <textarea name="body" class="form-control" rows="3" placeholder="Write your reply..." required style="border-radius: 10px;"></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-sm btn-dark">
+                                        <i class="fas fa-paper-plane"></i> Post Reply
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-secondary" onclick="toggleReplyForm({{ comment.id }})">
+                                        <i class="fas fa-times"></i> Cancel
+                                    </button>
+                                </form>
+                            </div>
+                        {% endif %}
+                        
+                        {% if comment.replies.all %}
+                            <div class="replies mt-4 ms-4 ps-3" style="border-left: 3px solid #e0e0e0;">
+                                {% for reply in comment.replies.all %}
+                                    {% if reply.is_active %}
+                                        <div class="card mb-2 border-0 bg-light">
+                                            <div class="card-body">
+                                                <div class="d-flex align-items-center mb-2">
+                                                    <div class="avatar-circle-sm me-2">
+                                                        <i class="fas fa-user"></i>
+                                                    </div>
+                                                    <div>
+                                                        <h6 class="mb-0 fw-bold" style="color: #555; font-size: 0.9rem;">{{ reply.user.username }}</h6>
+                                                        <small class="text-muted" style="font-size: 0.8rem;">
+                                                            <i class="far fa-clock"></i> {{ reply.created_at|date:"F d, Y - H:i" }}
+                                                        </small>
+                                                    </div>
+                                                </div>
+                                                <p class="card-text mb-0" style="font-size: 0.95rem;">{{ reply.body }}</p>
+                                            </div>
+                                        </div>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="text-center py-5">
+                <i class="fas fa-comments fa-4x text-muted mb-3"></i>
+                <h4 class="text-muted">No comments yet</h4>
+                <p class="text-muted">Be the first to start the conversation!</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+    .avatar-circle {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: #333;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.2rem;
+    }
+    
+    .avatar-circle-sm {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: #555;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 0.8rem;
+    }
+</style>
+
+<script>
+    function toggleReplyForm(commentId) {
+        const form = document.getElementById('reply-form-' + commentId);
+        form.style.display = form.style.display === 'none' ? 'block' : 'none';
+    }
+</script>
+{% endblock %}

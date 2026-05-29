@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="main-container">
+            <div class="text-center mb-4">
+                <div class="otp-icon mb-3">
+                    <i class="fas fa-shield-alt fa-3x"></i>
+                </div>
+                <h2 class="page-title border-0 pb-0">Verify OTP</h2>
+                <p class="text-muted">Enter the code sent to</p>
+                <p class="fw-bold" style="color: #667eea; font-size: 1.1rem;">
+                    <i class="fas fa-mobile-alt"></i> {{ phone_number }}
+                </p>
+            </div>
+            
+            <div id="timer-display" class="alert alert-info border-0 text-center mb-4" style="background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);">
+                <div class="d-flex align-items-center justify-content-center">
+                    <i class="fas fa-clock fa-2x me-3" style="color: #667eea;"></i>
+                    <div>
+                        <div class="text-muted small">Time Remaining</div>
+                        <div id="timer" style="font-size: 2rem; font-weight: 700; color: #667eea;">2:00</div>
+                    </div>
+                </div>
+            </div>
+            
+            <form action="" method="post" id="otp-form" novalidate>
+                {% csrf_token %}
+                <div class="mb-4">
+                    <label for="id_otp_code" class="form-label fw-bold text-center d-block">
+                        <i class="fas fa-key"></i> Enter 6-Digit Code
+                    </label>
+                    <input type="text" name="otp_code" class="form-control form-control-lg text-center" id="id_otp_code" placeholder="000000" maxlength="6" required style="border-radius: 10px; font-size: 2rem; letter-spacing: 0.5rem; font-weight: 700;">
+                    {% if form.otp_code.errors %}
+                        <div class="text-danger mt-2 text-center">
+                            <i class="fas fa-exclamation-circle"></i> {{ form.otp_code.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-lg w-100 mb-3" id="verify-btn">
+                    <i class="fas fa-check-circle"></i> Verify OTP
+                </button>
+            </form>
+            
+            <form action="" method="post" id="resend-form" style="display: none;">
+                {% csrf_token %}
+                <input type="hidden" name="resend" value="1">
+                <button type="submit" class="btn btn-warning btn-lg w-100">
+                    <i class="fas fa-redo"></i> Resend OTP
+                </button>
+            </form>
+            
+            <div class="text-center mt-4">
+                <small class="text-muted">
+                    <i class="fas fa-info-circle"></i> Didn't receive the code? Wait for the timer to expire and click Resend.
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .otp-icon {
+        color: #667eea;
+    }
+    
+    #id_otp_code:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    }
+    
+    .timer-expired {
+        background: linear-gradient(135deg, #e7434315 0%, #f3971215 100%) !important;
+    }
+    
+    .timer-expired #timer {
+        color: #e74343 !important;
+    }
+    
+    .timer-expired .fa-clock {
+        color: #e74343 !important;
+    }
+</style>
+
+<script>
+    let timeLeft = 120; // 2 minutes in seconds
+    const timerElement = document.getElementById('timer');
+    const timerDisplay = document.getElementById('timer-display');
+    const otpForm = document.getElementById('otp-form');
+    const resendForm = document.getElementById('resend-form');
+    const verifyBtn = document.getElementById('verify-btn');
+    const otpInput = document.getElementById('id_otp_code');
+    
+    // Auto-focus on OTP input
+    otpInput.focus();
+    
+    // Only allow numbers in OTP input
+    otpInput.addEventListener('input', function(e) {
+        this.value = this.value.replace(/[^0-9]/g, '');
+    });
+    
+    function updateTimer() {
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerElement.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            timerDisplay.classList.add('timer-expired');
+            timerElement.textContent = 'Expired';
+            verifyBtn.disabled = true;
+            verifyBtn.classList.add('disabled');
+            otpForm.style.display = 'none';
+            resendForm.style.display = 'block';
+        }
+        
+        timeLeft--;
+    }
+    
+    const timerInterval = setInterval(updateTimer, 1000);
+    updateTimer(); // Initial call
+</script>
+{% endblock %}

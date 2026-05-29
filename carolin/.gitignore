@@ -1,0 +1,47 @@
+venv/
+
+
+# Ignore Python cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+
+# Ignore environment variables
+.env
+**/.env
+
+
+
+# Ignore logs
+*.log
+
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+venv/
+.venv/
+env/
+ENV/
+
+
+
+# Migrations cache
+*.pot
+
+
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+
+
+# mypy
+.mypy_cache/

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --primary-black: #000000;
+        --secondary-black: #000000;
+        --primary-gray: #666666;
+        --light-gray: #f5f5f7;
+        --border-gray: #cccccc;
+        --white: #ffffff;
+        --accent-gray: #333333;
+        --hover-gray: #f9f9f9;
+    }
+    
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        background: var(--white);
+        color: var(--primary-black);
+        min-height: 100vh;
+        line-height: 1.6;
+        font-size: 16px;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+    
+    /* Vertical Navbar */
+    .vertical-navbar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: 100vh;
+        width: 80px;
+        background: var(--white);
+        border-right: 1px solid var(--border-gray);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 2rem 0;
+        z-index: 1000;
+        transition: width 0.3s ease;
+    }
+    
+    .vertical-navbar:hover {
+        width: 200px;
+    }
+    
+    .nav-item-vertical {
+        width: 100%;
+        margin: 0.5rem 0;
+    }
+    
+    .nav-link-vertical {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 1rem 1.5rem;
+        color: var(--primary-black) !important;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+        white-space: nowrap;
+        overflow: hidden;
+    }
+    
+    .nav-link-vertical:hover {
+        background: var(--light-gray);
+    }
+    
+    .nav-link-vertical i {
+        font-size: 1.5rem;
+        min-width: 30px;
+        text-align: center;
+    }
+    
+    .nav-link-vertical span {
+        margin-left: 1rem;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    
+    .vertical-navbar:hover .nav-link-vertical span {
+        opacity: 1;
+    }
+    
+    /* Main content with navbar offset */
+    .content-wrapper {
+        margin-left: 80px;
+        min-height: 100vh;
+    }
+    
+    /* Buttons */
+    .btn-primary {
+        background: var(--primary-black);
+        color: var(--white);
+        border: none;
+        padding: 0.75rem 1.75rem;
+        font-weight: 600;
+        font-size: 0.95rem;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        letter-spacing: -0.2px;
+    }
+    
+    .btn-primary:hover {
+        background: var(--accent-gray);
+        transform: translateY(-1px);
+    }
+    
+    .btn-dark {
+        background: var(--primary-black);
+        color: var(--white);
+        border: none;
+    }
+    
+    .btn-dark:hover {
+        background: var(--accent-gray);
+    }
+    
+    .btn-outline-secondary {
+        border: 1px solid var(--border-gray);
+        color: var(--primary-black);
+        background: transparent;
+        padding: 0.75rem 1.75rem;
+        font-weight: 500;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-outline-secondary:hover {
+        background: var(--light-gray);
+        border-color: var(--primary-black);
+        color: var(--primary-black);
+    }
+    
+    /* Alerts */
+    .alert {
+        border-radius: 12px;
+        border: none;
+        padding: 1.25rem;
+        background: #f8f8f8;
+        color: var(--primary-black);
+    }
+    
+    /* Form Controls */
+    .form-control {
+        border: 1px solid var(--border-gray);
+        border-radius: 8px;
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background: var(--white);
+    }
+    
+    .form-control:focus {
+        border-color: var(--primary-black);
+        box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+        outline: none;
+    }
+    
+    .main-container {
+        padding: 3rem 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+</style>
+</head>
+<body>
+    <!-- Vertical Navbar -->
+    <nav class="vertical-navbar">
+        <div class="nav-item-vertical">
+            <a class="nav-link-vertical" href="{% url 'home:home' %}">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+        </div>
+        
+        {% if user.is_authenticated %}
+            <div class="nav-item-vertical">
+                <span class="nav-link-vertical" style="cursor: default; padding-left: 1.5rem;">
+                    <i class="fas fa-user"></i>
+                    <span>{{ user.username }}</span>
+                </span>
+            </div>
+            <div class="nav-item-vertical">
+                <a class="nav-link-vertical" href="{% url 'account:logout' %}" style="color: #dc3545 !important;">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        {% else %}
+            <div class="nav-item-vertical">
+                <a class="nav-link-vertical" href="{% url 'account:login' %}">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span>Login</span>
+                </a>
+            </div>
+            <div class="nav-item-vertical">
+                <a class="nav-link-vertical" href="{% url 'account:user_register' %}">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Register</span>
+                </a>
+            </div>
+        {% endif %}
+        
+        <div class="nav-item-vertical">
+            <a class="nav-link-vertical" href="{% url 'home:contact' %}">
+                <i class="fas fa-envelope"></i>
+                <span>Contact Us</span>
+            </a>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <div class="content-wrapper">
+        {% include 'inc/messages.html' %}
+        {% block content %} {% endblock %}
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{% if messages %}
+    <div class="messages-container">
+        {% for msg in messages %}
+            <div class="alert alert-{{ msg.tags }} alert-dismissible fade show shadow-sm border-0" role="alert" style="border-radius: 10px; margin-bottom: 1rem;">
+                <div class="d-flex align-items-center">
+                    {% if msg.tags == 'success' %}
+                        <i class="fas fa-check-circle fa-lg me-3"></i>
+                    {% elif msg.tags == 'error' or msg.tags == 'danger' %}
+                        <i class="fas fa-exclamation-circle fa-lg me-3"></i>
+                    {% elif msg.tags == 'warning' %}
+                        <i class="fas fa-exclamation-triangle fa-lg me-3"></i>
+                    {% elif msg.tags == 'info' %}
+                        <i class="fas fa-info-circle fa-lg me-3"></i>
+                    {% else %}
+                        <i class="fas fa-bell fa-lg me-3"></i>
+                    {% endif %}
+                    <div class="flex-grow-1">
+                        {{ msg }}
+                    </div>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    </div>
+    
+    <script>
+        // Auto-dismiss messages after 5 seconds
+        setTimeout(() => {
+            document.querySelectorAll('.alert').forEach(alert => {
+                const bsAlert = new bootstrap.Alert(alert);
+                bsAlert.close();
+            });
+        }, 5000);
+    </script>
+{% endif %}
