@@ -1,5 +1,8 @@
+# pyrefly: ignore [missing-import]
 from django.contrib.auth import logout
+# pyrefly: ignore [missing-import]
 from django.shortcuts import redirect
+# pyrefly: ignore [missing-import]
 from django.utils.deprecation import MiddlewareMixin
 
 
