@@ -85,5 +85,14 @@ Comprehensive project guides are located in the [docs](file:///d:/Project/web%20
 *   ⚙️ **[Admin Management Dashboard Guide](docs/ADMIN_GUIDE.md)**
 
 ---
+
+## 📌 Jira & Git Workflow
+
+All commits in this project are tracked via Jira. To ensure your changes are linked to the correct Jira issue, you **must** include the Jira issue key at the beginning of your commit message. 
+
+Example: `git commit -m "KAN-29: Add documentation for Jira workflow"`
+
+---
 Developed and maintained with 💻 by the **Caroline Engineering Team**.
+
 
