@@ -1,6 +1,6 @@
 # pyrefly: ignore [missing-import]
 from ninja import Schema
-from typing import List, Any, Dict
+from typing import List, Any, Dict, Optional
 from datetime import datetime
 import uuid
 
@@ -44,7 +44,7 @@ class OrderHistoryOut(Schema):
     total_amount: float
     payment_status: str
     shipping_status: str
-    tracking_number: str = None
+    tracking_number: Optional[str] = None
     items: List[OrderItemHistoryOut]
 
 class OrderStatusUpdateIn(Schema):

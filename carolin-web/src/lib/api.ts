@@ -4,6 +4,14 @@ type FetchOptions = RequestInit & {
   withCredentials?: boolean;
 };
 
+function getCookie(name: string) {
+  if (typeof document === 'undefined') return null;
+  const value = `; ${document.cookie}`;
+  const parts = value.split(`; ${name}=`);
+  if (parts.length === 2) return parts.pop()?.split(';').shift() || null;
+  return null;
+}
+
 /**
  * Core API client utility.
  * Automatically attaches the CSRF/Session cookie credentials
@@ -15,10 +23,15 @@ async function apiClient<T>(
 ): Promise<T> {
   const { withCredentials = true, ...fetchOptions } = options;
 
-  const headers: HeadersInit = {
+  const headers: Record<string, string> = {
     'Content-Type': 'application/json',
-    ...(fetchOptions.headers || {}),
+    ...(fetchOptions.headers as Record<string, string> || {}),
   };
+
+  const csrfToken = getCookie('csrftoken');
+  if (csrfToken) {
+    headers['X-CSRFToken'] = csrfToken;
+  }
 
   const config: RequestInit = {
     ...fetchOptions,

@@ -47,7 +47,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     const fetchCart = async () => {
       setIsCartLoading(true);
       try {
-        const cart = await api.get<BackendCartOut>('/cart');
+        const cart = await api.get<BackendCartOut>('/cart/');
         syncWithBackend(cart);
       } catch (err) {
         console.error('Failed to fetch cart:', err);

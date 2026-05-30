@@ -28,7 +28,7 @@ class ContactView(View):
 
     def post(self, request):
         if not request.user.is_authenticated:
-            return redirect('account:login')  # یا هر مسیر لاگین که دارید
+            return redirect('home:home')  # یا هر مسیر لاگین که دارید
 
         form = CommentForm(request.POST)
         if form.is_valid():

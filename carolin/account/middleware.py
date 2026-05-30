@@ -31,7 +31,7 @@ class StrictSessionMiddleware(MiddlewareMixin):
                     # Session expired - logout
                     logout(request)
                     request.session.flush()
-                    return redirect('account:login')
+                    return redirect('home:home')
         
         return None
     

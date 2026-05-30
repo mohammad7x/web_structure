@@ -5,8 +5,8 @@ from order.models import Order
 # Mock for development - you will place the real one in your .env later
 MERCHANT_ID = getattr(settings, 'ZARINPAL_MERCHANT_ID', '00000000-0000-0000-0000-000000000000')
 
-ZP_API_REQUEST = "https://api.zarinpal.com/pg/v4/payment/request.json"
-ZP_API_VERIFY = "https://api.zarinpal.com/pg/v4/payment/verify.json"
+ZP_API_REQUEST = "https://sandbox.zarinpal.com/pg/v4/payment/request.json"
+ZP_API_VERIFY = "https://sandbox.zarinpal.com/pg/v4/payment/verify.json"
 # The exact frontend React Route that handles the callback
 CALLBACK_URL = getattr(settings, 'ZARINPAL_CALLBACK_URL', 'http://localhost:3000/payment/callback')
 
@@ -40,7 +40,7 @@ def request_zarinpal_payment(order: Order) -> dict:
             return {
                 "success": True, 
                 "authority": authority, 
-                "payment_url": f"https://www.zarinpal.com/pg/StartPay/{authority}"
+                "payment_url": f"https://sandbox.zarinpal.com/pg/StartPay/{authority}"
             }
         else:
             return {"success": False, "error": str(data.get('errors'))}
