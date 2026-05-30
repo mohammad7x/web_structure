@@ -83,6 +83,7 @@ Comprehensive project guides are located in the [docs](file:///d:/Project/web%20
 *   🏗️ **[Architecture & Design Decisions](docs/ARCHITECTURE_DECISIONS.md)**
 *   🔌 **[API Schema & Endpoint Reference](docs/API_REFERENCE.md)**
 *   ⚙️ **[Admin Management Dashboard Guide](docs/ADMIN_GUIDE.md)**
+*   📌 **[About Jira & Workflow (KAN-29)](docs/KAN-29_About_Jira.md)**
 
 ---
 
